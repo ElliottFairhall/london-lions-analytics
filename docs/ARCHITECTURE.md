@@ -1,6 +1,6 @@
 # London Lions Analytics - Architecture and design rationale
 
-*Last updated: 2026-11-07 · commit 2edefc322*
+*Last updated: 2026-12-02 · commit c2f7a6232*
 
 ## 1. Purpose and scope
 
@@ -25,39 +25,23 @@ document records a defect or gap, it is because the SQL has not been exercised e
 
 ## 3. Architecture at a glance
 
-```mermaid
-graph LR
-    KAG["Kaggle dataset - (CSV in ZIP over HTTPS)"]
-    ING["PRC_INGEST_KAGGLE_DATA - (Snowpark Python procedure)"]
-    STG["STAGING.STG_TM_* - (Snowflake tables + streams)"]
-    ODSV["ODS.VW_ODS_* - (SQL views, dedupe + MD5)"]
-    ODSP["PRC_MERGE_ODS_* - (Snowflake Scripting MERGE)"]
-    ODS["ODS.ODS_* - (Snowflake tables)"]
-    DIMP["PRC_LOAD_DIM_* - (Scripting, SCD1/SCD2)"]
-    DIM["DOMAIN.DIM_PLAYER, DIM_CLUB - (Snowflake tables)"]
-    FCTP["PRC_LOAD_FCT_* - (Scripting, truncate + insert)"]
-    FCT["DOMAIN.FCT_PERFORMANCE, FCT_VALUATIONS - (Snowflake tables)"]
-    SPV["DOMAIN.VW_PLAYER_360 - (SQL view)"]
-    LOG["UTILS.INGESTION_LOG - (Snowflake table)"]
-    ORCH["UTILS.PRC_LOAD_ALL_LAYERS - (Scripting orchestrator)"]
+The overview groups the steps; the views below show each one.
 
-    KAG -->|"is downloaded and unzipped by"| ING
-    ING -->|"overwrites"| STG
-    STG -->|"exposes change rows to"| ODSV
-    ODSV -->|"feeds"| ODSP
-    ODSP -->|"merges into"| ODS
-    ODS -->|"is read by"| DIMP
-    DIMP -->|"writes"| DIM
-    ODS -->|"is read by"| FCTP
-    DIM -->|"supplies surrogate keys to"| FCTP
-    FCTP -->|"reloads"| FCT
-    DIM -->|"provides current profile to"| SPV
-    FCT -->|"provides aggregates to"| SPV
-    ORCH -->|"calls in order"| ODSP
-    ORCH -->|"calls in order"| DIMP
-    ORCH -->|"calls in order"| FCTP
-    ORCH -->|"records events in"| LOG
-```
+![Overview diagram](diagrams/architecture-at-a-glance.png)
+
+Diagram source: [architecture-at-a-glance.drawio](diagrams/architecture-at-a-glance.drawio)
+
+### Ingestion to ODS
+
+![Ingestion to ODS diagram](diagrams/detail-ingest.png)
+
+Diagram source: [detail-ingest.drawio](diagrams/detail-ingest.drawio)
+
+### ODS to domain model
+
+![ODS to domain model diagram](diagrams/detail-domain.png)
+
+Diagram source: [detail-domain.drawio](diagrams/detail-domain.drawio)
 
 Data arrives in staging as an unchanged copy of the Kaggle CSVs, is de-duplicated and change-detected in the ODS layer,
 then reshaped into a star schema. The master procedure runs the ODS merges, the dimensions, then the facts, in that
