@@ -199,3 +199,7 @@ update the script to match, or drop the table on purpose in a development accoun
 ## Author
 
 Elliott Fairhall, as a personal learning project.
+
+______________________________________________________________________
+
+More projects on [Data Flakes](https://www.data-flakes.dev/projects/).
