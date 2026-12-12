@@ -1,16 +1,19 @@
 # London Lions Player Analytics Platform (SPV)
 
+**A learning project about a fictional football club.** The club, its brief and its staff are made up, and it has no
+connection with any real club or organisation of a similar name. It is not client work.
+
 > Architecture and design rationale: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 [![Snowflake](https://img.shields.io/badge/Snowflake-Cloud%20Data%20Platform-29B5E8?style=flat&logo=snowflake)](https://www.snowflake.com/)
 [![SQL](https://img.shields.io/badge/SQL-Snowflake%20Dialect-lightgrey)](https://docs.snowflake.com/)
-[![Status](https://img.shields.io/badge/Status-Production--Ready-success)](https://github.com/ElliottFairhall/london-lions-analytics)
+[![Status](https://img.shields.io/badge/Status-Learning%20project-blue)](https://github.com/ElliottFairhall/london-lions-analytics)
 
 ![London Lions Crest](Brief/Logo.png)
 
-A production-grade Snowflake Cloud Data Platform for the **London Lions Football Club**. The platform implements a
-modern "Single Player View" (SPV) using a Medallion architecture, Kimball dimensional modelling, SCD Type 2 history
-tracking, and a comprehensive data governance framework.
+A Snowflake design for a "Single Player View" (SPV), using a Medallion architecture, Kimball dimensional modelling, SCD
+Type 2 history tracking and masking policies. The source data is the public Transfermarkt dataset on Kaggle. The scripts
+are not tested end to end; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the known gaps.
 
 ______________________________________________________________________
 
@@ -195,6 +198,4 @@ update the script to match, or drop the table on purpose in a development accoun
 
 ## Author
 
-**London Lions Analytics Department**
-
-*Standardised for professional sport administration standards.*
+Elliott Fairhall, as a personal learning project.

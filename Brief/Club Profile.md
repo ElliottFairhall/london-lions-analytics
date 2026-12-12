@@ -1,5 +1,7 @@
 # Project Brief: London Lions Player Analytics Platform (SPV)
 
+> This brief is fiction, written to practise against. The club, its history and its staff are made up.
+
 ## Overview
 
 The objective of this project is to implement a **Single Player View (SPV)** and high-performance analytics platform for

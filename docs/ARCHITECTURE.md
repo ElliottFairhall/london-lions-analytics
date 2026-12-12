@@ -1,6 +1,6 @@
 # London Lions Analytics - Architecture and design rationale
 
-*Last updated: 2026-12-02 · commit c2f7a6232*
+*Last updated: 2026-12-12 · commit c2f7a6232*
 
 ## 1. Purpose and scope
 
@@ -9,11 +9,11 @@ joins profile, match performance and market-value trend. The club and its brief 
 medallion layering, Kimball modelling, slowly changing dimensions and stored-procedure orchestration. The
 [README](../README.md) covers deployment; the scenario is in `Brief/Club Profile.md`.
 
-What it is not: a production system. The README badge says "Production-Ready", but nothing here has been run against
-production data, the SQL has not been run against a Snowflake account as part of this document, and there is no
-automated test suite (section 7). The source is the public Transfermarkt dataset published on Kaggle (CC0 licence,
-recorded in `Test_Data/player-scores-metadata.json`), which is real third-party data rather than synthetic. Only the
-club, its "Lions" squad label and the staff in the brief are invented.
+What it is not: a production system. Nothing here has been run against production data, the SQL has not been run against
+a Snowflake account as part of this document, and there is no automated test suite (section 7). The source is the public
+Transfermarkt dataset published on Kaggle (CC0 licence, recorded in `Test_Data/player-scores-metadata.json`), which is
+real third-party data rather than synthetic. Only the club, its "Lions" squad label and the staff in the brief are
+invented.
 
 ## 2. How this project was built
 
