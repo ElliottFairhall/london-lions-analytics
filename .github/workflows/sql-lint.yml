@@ -14,6 +14,7 @@ env:
 
 jobs:
   sqlfluff:
+    if: github.server_url == 'https://github.com'
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout
