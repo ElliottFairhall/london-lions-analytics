@@ -259,7 +259,6 @@ execute any SQL.
 - **Masking policy unattached;** a referenced role does not exist; no row access policies.
 - `DIM_CLUB` merge compares `DW_INSERT_TS` with `DW_UPDATE_TS`, so updates re-apply on each run once an update exists.
 - `Brief` and README name fictional staff; the author line in the README is a team label, not a person.
-- The README status badge "Production-Ready" overstates the current evidence.
 
 ## 9. Running and extending
 
